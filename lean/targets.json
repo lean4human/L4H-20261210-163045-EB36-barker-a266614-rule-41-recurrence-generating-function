@@ -24,6 +24,30 @@
           "value": "给定前六项后，递推式确定后续各时刻中央窗口中的开启元胞数。有理生成函数编码从时刻零起的完整数列。"
         }
       },
+      "review": {
+        "boundary_cases": "The initial count is one, the first recurrence index is six with the last shifted index zero, and the generating function denominator has constant coefficient one.",
+        "correspondence": {
+          "conclusion": "The target conjoins the universally quantified recurrence with the exact power series product equality equivalent to the original rational generating function.",
+          "correspondence": "Both formula signs, shifts, powers, factors and coefficients agree with the original and with the bilingual publication text. The central window and time offset agree with the original Mathematica Take and Total expressions.",
+          "definitions": "The whole-line row starts with a unique true cell at zero and uses bit 4l+2c+r of 41. The finite count filters the inclusive integer interval from minus n to n.",
+          "hypotheses": "The initial condition, synchronous update, nonnegative time and recurrence guard n>5 are fixed. Arithmetic of the counts is in the integers and the generating function is formal.",
+          "reviewer": "site-review-TldKuiSc9QYPVeLYHIFvfE9LRb3OUrhNAnCrApqtqY8",
+          "scope": "The OEIS sequence entry contains two conjectured formulas. Both are included in their entirety as independent conjuncts of one frozen problem.",
+          "source_statement": "OEIS A266614 has NAME at HTML line 130, OFFSET at line 184, FORMULA at lines 249–255 and MATHEMATICA at line 285. The two conjectured formulas are the complete contents of the dated Barker block."
+        },
+        "dependencies": "The source target is self-contained apart from Mathlib, using Nat.testBit, recursion, finite integer intervals, cardinality and formal power series operations.",
+        "domains": "Time is natural starting from zero, positions are integers, local states are Boolean, counts are natural and the formula arithmetic is in integers and formal power series over integers.",
+        "evidence": {
+          "audit_sha256": "c6184782d4effcbcbf2049b129a758bd97c04fae53983a426d236209a0630c69",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f8b5f24c1c82cb0e95e43e59911c0b6e1aa15ca60ddcd05c631d873956e33fbe"
+        },
+        "nonvacuity": "The seed and rule determine every position at every natural time. Each finite central window and count exists, and the recurrence guard includes infinitely many indices.",
+        "preparer": "site-publication-65fa50cd440c3780325186b99df8ca610c7aab81",
+        "reviewer": "site-review-TldKuiSc9QYPVeLYHIFvfE9LRb3OUrhNAnCrApqtqY8",
+        "source_sha256": "4c26b1f39c03eded48599241067665d25e3447189a57aa71a6cecf96d3a2b9da",
+        "target_digest": "f0897321bf51af1732b7bce278452923da7896cc6c5577d55a50f87ce4a628e6"
+      },
       "source": {
         "authors": [
           "Colin Barker"
@@ -34,7 +58,7 @@
         "revision": "65fa50cd440c3780325186b99df8ca610c7aab81",
         "sha256": "4c26b1f39c03eded48599241067665d25e3447189a57aa71a6cecf96d3a2b9da"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f0897321bf51af1732b7bce278452923da7896cc6c5577d55a50f87ce4a628e6"
     }
   }
