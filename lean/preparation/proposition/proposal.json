@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Start Wolfram’s elementary cellular automaton Rule 41 on $\\mathbb{Z}$ with only the cell at position $0$ ON at time $0$. At each step, update every cell simultaneously.",
+      "id": "single-seed-synchronous-evolution",
+      "lean_fragment": "def A266614.row (g : Bool → Bool → Bool → Bool) : ℕ → ℤ → Bool\n  | 0, r => decide (r = 0)\n  | m + 1, r => g (A266614.row g m (r - 1)) (A266614.row g m r) (A266614.row g m (r + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A cell becomes ON exactly when its previous left, center, and right bits form $000$, $011$, or $101$, with $1$ denoting ON.",
+      "id": "rule-41-neighbourhood",
+      "lean_fragment": "def A266614.rule41 (l c r : Bool) : Bool :=\n  Nat.testBit 41 (4 * l.toNat + 2 * c.toNat + r.toNat)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $n\\ge 0$, let $a(n)$ be the number of ON cells at positions $-n,-n+1,\\ldots,n$ at time $n$.",
+      "id": "central-window-count",
+      "lean_fragment": "def A266614.onCount (n : ℕ) : ℕ :=\n  ((Icc (-(n : ℤ)) n).filter fun x => A266614.row A266614.rule41 n x = true).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $n>5$,\n\n$$a(n)=a(n-2)+a(n-4)-a(n-6).$$",
+      "id": "barker-recurrence",
+      "lean_fragment": "(∀ n : ℕ, 5 < n →\n      (A266614.onCount n : ℤ) =\n        A266614.onCount (n - 2) + A266614.onCount (n - 4) - A266614.onCount (n - 6))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The ordinary generating function $A(x)=\\sum_{n\\ge 0}a(n)x^n$ satisfies\n\n$$A(x)=\\frac{1+x^2+3x^3-2x^4+5x^5}{(1-x)^2(1+x)^2(1+x^2)}.$$",
+      "id": "barker-generating-function",
+      "lean_fragment": "(PowerSeries.mk (fun n => (A266614.onCount n : ℤ)) *\n      ((1 - X) ^ 2 * (1 + X) ^ 2 * (1 + X ^ 2)) =\n    1 + X ^ 2 + 3 * X ^ 3 - 2 * X ^ 4 + 5 * X ^ 5)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take subtraction of counts in $\\mathbb{Z}$. Interpret the generating function in $\\mathbb{Z}[[x]]$. The denominator has degree-zero coefficient $1$, so the displayed equality is equivalent to the product identity obtained by multiplying both sides by the denominator.",
+      "id": "formal-arithmetic-conventions",
+      "lean_fragment": "  (∀ n : ℕ, 5 < n →\n      (A266614.onCount n : ℤ) =\n        A266614.onCount (n - 2) + A266614.onCount (n - 4) - A266614.onCount (n - 6)) ∧\n  (PowerSeries.mk (fun n => (A266614.onCount n : ℤ)) *\n      ((1 - X) ^ 2 * (1 + X) ^ 2 * (1 + X ^ 2)) =\n    1 + X ^ 2 + 3 * X ^ 3 - 2 * X ^ 4 + 5 * X ^ 5)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-65fa50cd440c3780325186b99df8ca610c7aab81",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes both dated conjectural formulas in the original FORMULA field as a conjunction. It defines the full integer-line evolution and central-window count, uses signed integer recurrence arithmetic and expresses the rational generating function as an equivalent formal power series product.",
+      "credit": "Robert Price authored OEIS A266614 on January 1, 2016. The FORMULA heading credits Colin Barker with two conjectures and gives the dates January 2, 2016 and April 18, 2019. The pinned TrureTuring result is a subsequent formal solution to both formulas.",
+      "motivation": "Rule 41 evolves a single ON seed by a fixed local Boolean rule. Counting the ON cells in the central row window gives OEIS A266614, whose conjectured recurrence and generating function encode the entire count sequence.",
+      "statement": "Start Wolfram’s elementary cellular automaton Rule 41 on $\\mathbb{Z}$ with only the cell at position $0$ ON at time $0$. At each step, update every cell simultaneously. A cell becomes ON exactly when its previous left, center, and right bits form $000$, $011$, or $101$, with $1$ denoting ON. For each integer $n\\ge 0$, let $a(n)$ be the number of ON cells at positions $-n,-n+1,\\ldots,n$ at time $n$.\n\nProve both of Colin Barker’s conjectures.\n\nFor every integer $n>5$,\n\n$$a(n)=a(n-2)+a(n-4)-a(n-6).$$\n\nThe ordinary generating function $A(x)=\\sum_{n\\ge 0}a(n)x^n$ satisfies\n\n$$A(x)=\\frac{1+x^2+3x^3-2x^4+5x^5}{(1-x)^2(1+x)^2(1+x^2)}.$$",
+      "title": "Barker’s recurrence and generating function conjectures for Rule 41 (OEIS A266614)"
+    },
+    "zh": {
+      "contribution": "冻结目标将原条目 FORMULA 栏的两项猜想同时形式化，明确整数格全线同步演化及中央闭区间的计数，以整数运算处理递推式的减法，并以等价的形式幂级数乘积恒等式表达有理生成函数。",
+      "credit": "Robert Price 于 2016 年 1 月 1 日建立 OEIS A266614 条目。FORMULA 栏将两项猜想归于 Colin Barker，标题列出 2016 年 1 月 2 日及 2019 年 4 月 18 日两个日期。固定版本的 TrureTuring 定理是两项猜想的后续形式化解答。",
+      "motivation": "规则 41 以一个开启元胞为初态，按固定局部布尔规则同步演化。逐行计算中央窗口内开启元胞数得到 OEIS A266614。原条目给出的递推式及生成函数猜想描述整个计数数列。",
+      "statement": "在整数格 $\\mathbb{Z}$ 上运行沃尔夫勒姆的规则 41 初等元胞自动机。时刻 $0$ 仅位置 $0$ 的元胞开启。每一步同步更新所有元胞。以 $1$ 表示开启，若上一时刻的左邻、当前及右邻状态依次为 $000$、$011$ 或 $101$，该元胞在下一时刻开启，其余情形关闭。对每个整数 $n\\ge 0$，记 $a(n)$ 为时刻 $n$ 位于 $-n,-n+1,\\ldots,n$ 的开启元胞数。\n\n证明 Colin Barker 的两项猜想。\n\n对每个整数 $n>5$，有\n\n$$a(n)=a(n-2)+a(n-4)-a(n-6).$$\n\n普通生成函数 $A(x)=\\sum_{n\\ge 0}a(n)x^n$ 满足\n\n$$A(x)=\\frac{1+x^2+3x^3-2x^4+5x^5}{(1-x)^2(1+x)^2(1+x^2)}.$$",
+      "title": "巴克关于规则 41 开启元胞数的递推式与生成函数猜想（OEIS A266614）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-163045-EB36-barker-a266614-rule-41-recurrence-generating-function",
+  "review_scope": {
+    "boundary_cases": "The initial count is one, the first recurrence index is six with the last shifted index zero, and the generating function denominator has constant coefficient one.",
+    "correspondence": {
+      "conclusion": "The target conjoins the universally quantified recurrence with the exact power series product equality equivalent to the original rational generating function.",
+      "correspondence": "Both formula signs, shifts, powers, factors and coefficients agree with the original and with the bilingual publication text. The central window and time offset agree with the original Mathematica Take and Total expressions.",
+      "definitions": "The whole-line row starts with a unique true cell at zero and uses bit 4l+2c+r of 41. The finite count filters the inclusive integer interval from minus n to n.",
+      "hypotheses": "The initial condition, synchronous update, nonnegative time and recurrence guard n>5 are fixed. Arithmetic of the counts is in the integers and the generating function is formal.",
+      "reviewer": "site-review-TldKuiSc9QYPVeLYHIFvfE9LRb3OUrhNAnCrApqtqY8",
+      "scope": "The OEIS sequence entry contains two conjectured formulas. Both are included in their entirety as independent conjuncts of one frozen problem.",
+      "source_statement": "OEIS A266614 has NAME at HTML line 130, OFFSET at line 184, FORMULA at lines 249–255 and MATHEMATICA at line 285. The two conjectured formulas are the complete contents of the dated Barker block."
+    },
+    "dependencies": "The source target is self-contained apart from Mathlib, using Nat.testBit, recursion, finite integer intervals, cardinality and formal power series operations.",
+    "domains": "Time is natural starting from zero, positions are integers, local states are Boolean, counts are natural and the formula arithmetic is in integers and formal power series over integers.",
+    "nonvacuity": "The seed and rule determine every position at every natural time. Each finite central window and count exists, and the recurrence guard includes infinitely many indices.",
+    "preparer": "site-publication-65fa50cd440c3780325186b99df8ca610c7aab81",
+    "reviewer": "site-review-TldKuiSc9QYPVeLYHIFvfE9LRb3OUrhNAnCrApqtqY8",
+    "source_sha256": "4c26b1f39c03eded48599241067665d25e3447189a57aa71a6cecf96d3a2b9da",
+    "target_digest": "f0897321bf51af1732b7bce278452923da7896cc6c5577d55a50f87ce4a628e6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Colin Barker"
+    ],
+    "locator": "A266614, FORMULA, the two conjectured formulas under the dated attribution to Colin Barker. See OFFSET (0,3) and the central-window count in MATHEMATICA.",
+    "path": "README.md",
+    "prior_credit": "Robert Price authored A266614 in 2016. Colin Barker supplied its two conjectural formulas. The pinned TrureTuring declaration proves both for the literal Rule 41 evolution on the integer lattice.",
+    "revision": "65fa50cd440c3780325186b99df8ca610c7aab81",
+    "sha256": "4c26b1f39c03eded48599241067665d25e3447189a57aa71a6cecf96d3a2b9da"
+  },
+  "source_digest": "4c26b1f39c03eded48599241067665d25e3447189a57aa71a6cecf96d3a2b9da",
+  "sources": {
+    "README.md": {
+      "sha256": "4c26b1f39c03eded48599241067665d25e3447189a57aa71a6cecf96d3a2b9da"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset PowerSeries\n\n/-- Rule 41 reads bit 4*l + 2*c + r of 41. -/\ndef A266614.rule41 (l c r : Bool) : Bool :=\n  Nat.testBit 41 (4 * l.toNat + 2 * c.toNat + r.toNat)\n\n/-- At time zero only the origin is ON. Each step updates the full integer lattice. -/\ndef A266614.row (g : Bool → Bool → Bool → Bool) : ℕ → ℤ → Bool\n  | 0, r => decide (r = 0)\n  | m + 1, r => g (A266614.row g m (r - 1)) (A266614.row g m r) (A266614.row g m (r + 1))\n\n/-- Count the ON cells in the inclusive window from -n to n. -/\ndef A266614.onCount (n : ℕ) : ℕ :=\n  ((Icc (-(n : ℤ)) n).filter fun x => A266614.row A266614.rule41 n x = true).card\n\ndef wishpool_target_prop : Prop :=\n  (∀ n : ℕ, 5 < n →\n      (A266614.onCount n : ℤ) =\n        A266614.onCount (n - 2) + A266614.onCount (n - 4) - A266614.onCount (n - 6)) ∧\n  (PowerSeries.mk (fun n => (A266614.onCount n : ℤ)) *\n      ((1 - X) ^ 2 * (1 + X) ^ 2 * (1 + X ^ 2)) =\n    1 + X ^ 2 + 3 * X ^ 3 - 2 * X ^ 4 + 5 * X ^ 5)\n",
+    "state": "preparing",
+    "target_digest": "f0897321bf51af1732b7bce278452923da7896cc6c5577d55a50f87ce4a628e6"
+  },
+  "target_id": "proposition"
+}

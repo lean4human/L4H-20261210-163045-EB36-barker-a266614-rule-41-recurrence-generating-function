@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At time zero exactly the origin is true. At every later time the recursion remains defined for all integer positions.",
+      "clause": "single-seed-synchronous-evolution",
+      "conclusion": "The row recursion defines the whole-line evolution used to determine the count in both formula obligations.",
+      "definitions": "The zero row has a true value exactly at the origin. Each successor reads left, centre and right values from the same previous row.",
+      "dependencies": "The row takes a Boolean local rule and uses integer addition and subtraction for the neighbours. The count instantiates A266614.rule41.",
+      "hypotheses": "The initial single ON seed with zero background and the synchronous updates across the integer lattice are fixed.",
+      "nonvacuity": "Recursion on natural time specifies a row for every index and the zero row contains one true cell.",
+      "quantifiers": "The recursion defines a Boolean value for every natural time and every integer position.",
+      "scope_and_credit": "OEIS NAME and MATHEMATICA line 285 specify single-seed evolution. Robert Price authored the entry and Barker proposed the two formulas.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero gives true for 000 and index seven gives false for 111. Every triple has an assigned output.",
+      "clause": "rule-41-neighbourhood",
+      "conclusion": "Since 41 equals 32 plus 8 plus 1, set bits 5, 3 and 0 correspond exactly to 101, 011 and 000.",
+      "definitions": "The index is four times the left bit plus twice the centre bit plus the right bit, in Wolfram rule numbering.",
+      "dependencies": "Nat.testBit and Bool.toNat encode the Wolfram lookup rule using ordinary natural number arithmetic.",
+      "hypotheses": "The ON state is true, and the fixed rule number 41 is independent of position and time.",
+      "nonvacuity": "The eight Boolean triples form an inhabited finite domain with three true outputs and five false outputs.",
+      "quantifiers": "The rule is a total Boolean function on all eight triples of left, centre and right bits.",
+      "scope_and_credit": "OEIS NAME identifies elementary Rule 41 and its MATHEMATICA program sets rule to 41. Barker’s formulas concern this rule.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n=0, the interval is the singleton origin with true value. The source DATA starts at offset zero with count one.",
+      "clause": "central-window-count",
+      "conclusion": "The count is the sum of central-window bits, as in the OEIS MATHEMATICA Take and Total expressions with k equal to n+1.",
+      "definitions": "Icc includes both endpoints. Filtering by the true value of the Rule 41 row and taking card yields its central-window ON count.",
+      "dependencies": "The count uses the row and rule definitions, Mathlib finite integer intervals, filtering and cardinality.",
+      "hypotheses": "The central window at time n contains the 2n+1 positions from minus n to n in the whole-line evolution from a single seed.",
+      "nonvacuity": "Each interval contains the origin and has finite size, so the count is defined at every natural index even when its value is zero.",
+      "quantifiers": "Each natural number n represents one nonnegative integer time and determines a finite interval of integer positions.",
+      "scope_and_credit": "OEIS A266614 NAME line 130, OFFSET line 184 and MATHEMATICA line 285 together locate the sequence definition credited to Robert Price.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first admissible index is six and its last term is a(0). All shifted natural indices are within the intended domain.",
+      "clause": "barker-recurrence",
+      "conclusion": "The first conjunct asserts a(n) equals the sum of a(n-2) and a(n-4) minus a(n-6), retaining the original signs.",
+      "definitions": "All four terms use the fixed central-window ON count with index shifts two, four and six.",
+      "dependencies": "The clause uses A266614.onCount and integer arithmetic. The index guard makes natural subtraction agree with the source shifts.",
+      "hypotheses": "The recurrence guard is exactly n>5. The integer type of the equality accommodates signed subtraction of counts.",
+      "nonvacuity": "The guard admits n=6 and every later index, and the count is defined even at the first six indices.",
+      "quantifiers": "The universal quantifier and guard 5 < n cover every integer index strictly above five, all of which are natural numbers.",
+      "scope_and_credit": "FORMULA line 251 is the first formula in the conjecture block attributed to Colin Barker with dates January 2, 2016 and April 18, 2019.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Its constant coefficient is a(0), and the numerator constant coefficient is one. All product coefficients above degree five vanish.",
+      "clause": "barker-generating-function",
+      "conclusion": "The second conjunct equates the series times the original three denominator factors to the exact source numerator, including negative fourth-degree term.",
+      "definitions": "PowerSeries.mk gives the series with coefficient at n equal to the integer cast of the count. X is the formal indeterminate.",
+      "dependencies": "PowerSeries.mk and X provide integer-coefficient formal series. The quotient and product identities are equivalent by the unit property of the denominator.",
+      "hypotheses": "The generating function is ordinary and starts at zero. The denominator is a unit because its constant coefficient is one.",
+      "nonvacuity": "The coefficient function exists at all natural indices and the denominator has an inverse in the integer formal power series ring.",
+      "quantifiers": "The equality of entire formal power series specifies the coefficient at every natural index, including zero.",
+      "scope_and_credit": "FORMULA line 253 is Barker’s second conjecture. The target includes it together with the recurrence as a conjunction about the same sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formula includes the coefficient at time zero and the first recurrence index six. The formal quotient is defined since its denominator is a unit.",
+      "clause": "formal-arithmetic-conventions",
+      "conclusion": "The integer recurrence retains the negative term and the product equality is equivalent to the quotient by multiplication with the inverse denominator.",
+      "definitions": "The integer type ascription fixes signed arithmetic. The count function is cast coefficientwise into the series over integers.",
+      "dependencies": "The clause uses the integer ring and its formal power series ring, with the standard criterion for a series to be a unit.",
+      "hypotheses": "Every denominator factor has constant coefficient one. Their product therefore has unit constant coefficient in the integers.",
+      "nonvacuity": "The denominator has a formal inverse over the integers because its constant coefficient is one, so the equality is meaningful for the full series.",
+      "quantifiers": "Integer arithmetic is used for the universally quantified recurrence and for all coefficients of the formal series equality.",
+      "scope_and_credit": "These conventions make the original two FORMULA statements precise using the sequence of OFFSET and MATHEMATICA. Both conjectures are credited to Barker.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f8b5f24c1c82cb0e95e43e59911c0b6e1aa15ca60ddcd05c631d873956e33fbe",
+  "repository": "lean4human/L4H-20261210-163045-EB36-barker-a266614-rule-41-recurrence-generating-function",
+  "reviewer_operation": "site-review-TldKuiSc9QYPVeLYHIFvfE9LRb3OUrhNAnCrApqtqY8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete OEIS HTML entry has a single FORMULA block at lines 246–255 with exactly two conjectures attributed to Colin Barker. NAME, OFFSET and MATHEMATICA at lines 130, 184 and 285 determine the single-seed Rule 41 evolution, time origin and inclusive central-window count. Both formula obligations and the arithmetic conventions are individually anchored to the frozen README and Target. The recurrence preserves all indices above five and the generating function preserves every coefficient by equivalence of the quotient and the product with a unit denominator. The source references and CROSSREFS give context while the archive identifies the residue-class counts as consequences of the proof. Both original independent formula questions are represented in the frozen conjunction.",
+  "source_digest": "4c26b1f39c03eded48599241067665d25e3447189a57aa71a6cecf96d3a2b9da",
+  "target_id": "proposition"
+}
